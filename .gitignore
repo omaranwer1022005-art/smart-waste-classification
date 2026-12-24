@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data: never publish the RealWaste image dataset
+data/raw/**
+data/processed/*.csv
+
+# Generated outputs and logs
+results/logs/*
+results/figures/*
+results/reports/*
+!results/reports/.gitkeep
+
+# Model checkpoints: publish only the inference checkpoint required by the app
+*.pth
+!models/best_model.pth

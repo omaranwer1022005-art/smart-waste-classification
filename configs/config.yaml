@@ -1,0 +1,31 @@
+project:
+  name: Smart Waste Classification
+  seed: 42
+  num_classes: 9
+
+data:
+  splits_csv: data/processed/dataset_splits.csv
+  image_root: data/raw/RealWaste
+  image_size: 224
+  batch_size: 32
+  num_workers: 0
+  pin_memory: true
+
+model:
+  architecture: WasteCNN
+  dropout: 0.3
+  checkpoint: models/best_model.pth
+
+inference:
+  # Conservative starting point only; calibrate with a dedicated OOD validation set.
+  min_confidence: 0.995
+  max_entropy: 1.75
+
+training:
+  epochs: 50
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  early_stopping_patience: 10
+  scheduler_patience: 3
+  scheduler_factor: 0.2
+  min_learning_rate: 0.000001
